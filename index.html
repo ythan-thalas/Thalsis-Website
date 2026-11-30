@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thalasis</title>
+<meta name="description" content="Thalasis. Building the Ocean Industrial Base.">
+<meta name="theme-color" content="#f6f5f1">
+<style>
+  /* base styles the page had when hosted as a Claude artifact */
+  :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  html{scroll-padding-top:env(safe-area-inset-top,0px)}
+  img{max-width:100%}
+  [hidden]:not([hidden=until-found i]){display:none!important}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap">
+<style>
+  /* Layout: paper at the top with one huge statement; a survey plate of the sea that
+     starts as ink lines on paper and sinks into deep water; then one closing
+     statement set on that deep water. */
+  :root {
+    color-scheme: light;
+    --paper: #f6f5f1;
+    --ink: #0d1117;
+    --soft: #5a6170;                      /* secondary text on paper */
+    --rule: rgba(13, 17, 23, 0.12);
+    --sea: #1f5fbf;                       /* the one colour on paper */
+    --deep: #06121f;                      /* deep water ground */
+    --foam: #f2f5f8;                      /* text on deep water */
+    --mist: #9fb0c2;                      /* secondary text on deep water */
+    --sky: #8fd3ff;                       /* the one colour on deep water */
+    --rule-deep: rgba(242, 245, 248, 0.14);
+    --display: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --max: 1400px;
+  }
+
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 17px/1.55 var(--display);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .wrap {
+    padding-left: max(5vw, 20px, env(safe-area-inset-left, 0px));
+    padding-right: max(5vw, 20px, env(safe-area-inset-right, 0px));
+  }
+  .inner { max-width: var(--max); }
+
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--sea); outline-offset: 4px; border-radius: 2px; }
+
+  /* top bar */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-block: 28px;
+  }
+  nav img { height: 40px; width: auto; display: block; }
+  .join {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    text-decoration: none;
+    padding: 9px 16px 9px 18px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    transition: border-color .25s ease, background-color .25s ease;
+  }
+  .join:hover { border-color: var(--ink); }
+  .join svg { width: 11px; height: 11px; transition: transform .25s ease; }
+  .join:hover svg { transform: translateY(2px); }
+
+  /* statement */
+  .hero {
+    padding-top: clamp(40px, 8vh, 110px);
+    padding-bottom: clamp(36px, 6vh, 72px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(28px, 4vh, 44px);
+  }
+  h1 {
+    margin: 0;
+    max-width: 14ch;
+    font-weight: 300;
+    font-size: clamp(46px, 8.2vw, 132px);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .lede {
+    display: grid;
+    grid-template-columns: minmax(0, 36em) auto;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px 48px;
+  }
+  .lede p { margin: 0; font-size: clamp(17px, 1.5vw, 20px); color: var(--soft); }
+  .lede .tag {
+    font-size: 14px;
+    color: var(--ink);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* the sea plate */
+  .plate {
+    position: relative;
+    height: clamp(460px, 64vw, 880px);
+    background: linear-gradient(to bottom, var(--paper) 0%, var(--paper) 26%, #c9d6e2 50%, #2b5580 74%, var(--deep) 100%);
+  }
+  .plate canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .cap {
+    position: absolute;
+    left: 0; right: 0; bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--mist);
+    font-variant-numeric: tabular-nums;
+  }
+  .cap b { font-weight: 400; color: var(--foam); }
+  /* everything below the plate sits on deep water */
+  .deep { background: var(--deep); color: var(--foam); }
+  .deep a:focus-visible { outline-color: var(--sky); }
+
+  /* close */
+  .close {
+    padding-top: clamp(40px, 6vw, 96px);
+    padding-bottom: calc(clamp(48px, 7vw, 96px) + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .close h2 {
+    margin: 0;
+    max-width: 15ch;
+    font-weight: 300;
+    font-size: clamp(34px, 5vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .close p { margin: 0; max-width: 24em; color: var(--mist); }
+
+  @media (max-width: 860px) {
+    .lede { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 480px) { nav img { height: 32px; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="wrap">
+  <img src="logo_navy.png" alt="Thalasis">
+  <a class="join" href="#join">Join us
+    <svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5.500 1v8.500M1.500 5.800l4 4 4-4"/></svg>
+  </a>
+</nav>
+
+<header class="wrap">
+  <div class="hero inner">
+    <h1>The foundry for the physical AI era.</h1>
+    <div class="lede">
+      <p>Thalasis builds the ships, platforms and structures of a working ocean, cast in robotic foundries that help build the next one.</p>
+      <span class="tag">Building the Ocean Industrial Base</span>
+    </div>
+  </div>
+</header>
+
+<div class="plate" aria-hidden="true">
+  <canvas id="sea"></canvas>
+  <div class="cap wrap">
+    <span><b>Sea surface, live.</b> 37.8° N, 122.5° W</span>
+    <span>Looking west from San Francisco</span>
+  </div>
+</div>
+
+<div class="deep">
+
+  <section class="wrap" id="join">
+    <div class="close inner">
+      <h2>Two-thirds of the planet is water. Almost none of it is built on.</h2>
+      <p>We are a small team in San Francisco, looking for engineers, builders and unusual people who want to spend their lives on the frontier.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var c = document.getElementById('sea');
+  var x = c.getContext('2d');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, t = 52, seen = true;
+
+  // the plate's ground, top to bottom: paper, haze, open water, deep water
+  var STOPS = [[0, 246, 245, 241], [0.26, 246, 245, 241], [0.50, 201, 214, 226], [0.74, 43, 85, 128], [1, 6, 18, 31]];
+  function ground(f) {
+    f = Math.min(1, Math.max(0, f));
+    for (var i = 1; i < STOPS.length; i++) {
+      if (f <= STOPS[i][0]) {
+        var a = STOPS[i - 1], b = STOPS[i], k = (f - a[0]) / (b[0] - a[0] || 1);
+        return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, a[3] + (b[3] - a[3]) * k];
+      }
+    }
+    return [6, 18, 31];
+  }
+  function step(a, b, v) { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }
+
+  function size() {
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = Math.round(W * d); c.height = Math.round(H * d);
+    x.setTransform(d, 0, 0, d, 0, 0);
+  }
+
+  // a wave with a sharp crest and a long trough
+  function peak(p) { return (Math.exp(Math.sin(p)) - 1.2661) / 1.175; }
+
+  // sea height at a point: two long swells, a cross sea and chop, all running toward the viewer
+  function sea(wx, wz) {
+    return peak(wx * 0.34 - wz * 0.62 - t * 0.42) * 0.9
+         + peak(wx * 0.81 + wz * 1.15 + t * 0.66) * 0.5
+         + Math.sin(wx * 1.9 + wz * 2.4 + t * 1.0) * 0.2
+         + Math.sin(wx * 4.4 - wz * 3.9 + t * 1.6) * 0.07
+         + Math.sin(wx * 8.3 + wz * 7.1 + t * 2.3) * 0.025;
+  }
+
+  var LIGHT = 0.66;   // where the light lies across the water, left to right
+
+  function draw() {
+    x.clearRect(0, 0, W, H);
+
+    var phone = W < 600;
+    var rows = phone ? 76 : 132;
+    var stride = phone ? 5 : 6;
+    var hy = H * 0.07, depth = H * 1.07 - hy;
+    var A = H * (phone ? 0.13 : 0.16);
+    var aspect = W / Math.max(H, 1);
+
+    for (var i = 0; i < rows; i++) {
+      var k = i / (rows - 1);                         // 0 at the horizon, 1 at the viewer
+      var y0 = hy + depth * Math.pow(k, 2.15);
+      var wz = 1 / (0.07 + k * 1.15);                 // distance
+      var amp = A * Math.pow(1 / wz, 1.25) * 1.3;
+      var span = wz * 1.25 * aspect;
+      var f = y0 / H;
+
+      // the line of this row
+      var n = 0, pts = [];
+      for (var px = -stride; px <= W + stride; px += stride) {
+        var wx = (px - W / 2) / (W / 2) * span;
+        var y = y0 - sea(wx, wz * 2.2) * amp;
+        pts[n++] = px; pts[n++] = y;
+      }
+
+      // the body of water under it, in the plate's own colour at that depth, so near swells hide far ones
+      var g = ground(f + 0.012);
+      var shade = 1 - 0.07 * step(0.45, 0.9, f);
+      x.beginPath();
+      x.moveTo(pts[0], pts[1]);
+      for (var j = 2; j < n; j += 2) x.lineTo(pts[j], pts[j + 1]);
+      x.lineTo(W + stride, y0 + amp * 2.6 + 40);
+      x.lineTo(-stride, y0 + amp * 2.6 + 40);
+      x.closePath();
+      x.fillStyle = 'rgb(' + Math.round(g[0] * shade) + ',' + Math.round(g[1] * shade) + ',' + Math.round(g[2] * shade) + ')';
+      x.fill();
+
+      // ink on paper at the top, light on water below
+      var dark = step(0.5, 0.66, f);
+      var live = i % 17 === 9 && k > 0.1;
+      var a = (0.07 + Math.pow(k, 1.15) * 0.5) * (0.55 + 0.45 * Math.abs(dark * 2 - 1));
+      var style;
+      if (live) {
+        style = dark > 0.5 ? 'rgba(143,211,255,0.95)' : 'rgba(31,95,191,' + (0.5 + 0.45 * k).toFixed(2) + ')';
+      } else if (dark > 0.5) {
+        var reach = 0.08 + k * 0.2;
+        var gr = x.createLinearGradient(0, 0, W, 0);
+        gr.addColorStop(0, 'rgba(205,222,240,' + a.toFixed(3) + ')');
+        gr.addColorStop(Math.max(0, LIGHT - reach), 'rgba(205,222,240,' + (a * 1.1).toFixed(3) + ')');
+        gr.addColorStop(LIGHT, 'rgba(232,244,255,' + Math.min(1, a * 2.6 + 0.2).toFixed(3) + ')');
+        gr.addColorStop(Math.min(1, LIGHT + reach), 'rgba(205,222,240,' + (a * 1.1).toFixed(3) + ')');
+        gr.addColorStop(1, 'rgba(205,222,240,' + a.toFixed(3) + ')');
+        style = gr;
+      } else {
+        style = 'rgba(13,17,23,' + a.toFixed(3) + ')';
+      }
+
+      x.beginPath();
+      x.moveTo(pts[0], pts[1]);
+      for (j = 2; j < n; j += 2) x.lineTo(pts[j], pts[j + 1]);
+      x.lineWidth = live ? 1.2 + k * 0.7 : 0.35 + k * 0.95;
+      x.strokeStyle = style;
+      x.stroke();
+
+    }
+
+    // settle the foot of the plate into the deep ground so it joins the section below
+    var foot = x.createLinearGradient(0, H * 0.82, 0, H);
+    foot.addColorStop(0, 'rgba(6,18,31,0)');
+    foot.addColorStop(1, 'rgba(6,18,31,1)');
+    x.fillStyle = foot;
+    x.fillRect(0, H * 0.82, W, H * 0.18 + 1);
+  }
+
+  function loop() {
+    if (seen) { t += 0.012; draw(); }
+    requestAnimationFrame(loop);
+  }
+
+  new ResizeObserver(function () { size(); draw(); }).observe(c);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(c);
+  }
+  size();
+  if (still) draw(); else loop();
+})();
+</script>
+</body>
+</html>
